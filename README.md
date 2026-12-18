@@ -20,6 +20,10 @@ The system runs on two boards, each with its own firmware:
 ---
 
 ## Changes
+- V1.0.0
+  - Support for Trionic 7 ECUs.
+  - ...
+  
 - V0.9.3
   - New interface made with EEZ Studio (LVGL 8.4), with a minimalist redesign of all the screens. The old limit on screens and widgets is gone.
   - ECU status flags are shown as coloured pills (green, amber or red depending on the meaning, grey when inactive).
