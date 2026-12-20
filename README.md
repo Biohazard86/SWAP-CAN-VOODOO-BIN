@@ -141,7 +141,7 @@ The system runs on two boards, each with its own firmware:
 
 Use the **Voodoo Updater** (Windows 11). It finds the board, downloads the latest binary from this repository and flashes it. You don't need to download the `.bin` files yourself.
 
-1. Download [SwapCANVoodooUpdater1.3.exe](https://github.com/Biohazard86/SWAP-CAN-VOODOO-BIN/raw/refs/heads/main/SwapCANVoodooUpdater1.3.exe).
+1. Download [SwapCANVoodooUpdater1.3.exe](https://swap-parts.es/es/attachment/6-swap-can-flasherexe).
 2. Take the gauge out of the car (see *Notes & safety*).
 3. Connect one board to the computer with a USB **data** cable:
    - **Screen:** left USB-C of the display unit.
