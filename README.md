@@ -21,8 +21,24 @@ The system runs on two boards, each with its own firmware:
 
 ## Changes
 - V1.0.0
-  - Support for Trionic 7 ECUs.
-  - ...
+  - Trionic 7 support with the same firmware as Trionic 5: the gauge detects the ECU by itself at every start-up.
+  - ECU detection: listens to the bus at 500 kbit/s without transmitting (Trionic 7) and otherwise tries a Trionic 5 at 615 kbit/s; it never transmits at 615 kbit/s on a bus where it has heard Trionic 7 traffic.
+  - Trionic 7 backend on the CAN board: KWP2000 session with seed/key, compressed symbol table (LZHUF), all values read with a single request list, calibration values (rev limiter, max speed, map axes) read when connecting, and DTC read/clear.
+  - New Trionic 7 screens: AIRMASS (requested vs actual airmass and what is limiting it), ECU (status pills and REASON line) and DTC. With T7 they replace Boost and Status, and the common screens show T7 data (airmass, commanded AFR, injector duty, ignition offset, misfire and knock counters).
+  - Ethanol % on Trionic 7 BioPower ECUs (AFR / Knock screen and logs).
+  - New NO ECU screen (T5 and T7): with no ECU the gauge keeps showing its own sensors and the battery voltage, keeps searching by itself and has a RETRY button, instead of restarting.
+  - New loading messages: Detecting ECU..., Connecting to T7 ECU, Downloading symboltable from T5/T7 ECU, Loading T5/T7 data, No ECU found, ECU not responding.
+  - Per-car profiles identified by the ECU software number: alarms, SSR conditions, MAP sensor and acceleration BEST times are stored for each car; the CAN board keeps one symbol table per ECU. Settings from 0.9.x move to the first car connected and the BEST times to the first Trionic 5 car.
+  - SD card: logs go to /logs and diagnostic tables to /maps, with a T5_ or T7_ prefix on every file (.t7l logs with Trionic 7). Files from earlier versions stay in the root folder.
+  - Acceleration and leaderboard: BEST times per car with a car selector in UPLOAD; every time stores its ECU type and software number (QR formats 3 and 4).
+  - More robust ECU software version reading: old frames are drained from the bus before asking, and a different ECU is only accepted after two matching reads, so a bad read no longer triggers a new symbol table download.
+  - Trionic 5 start-up fixes: only text frames are acknowledged (the T5 could get stuck in an FF 04 loop), time-limited version loops, read_apc_status() fixed and APC/Diag loops bounded.
+  - PC mode: with the gauge connected to a computer through the CAN board USB-C, SWAP-CAN Flasher can read, back up, flash and verify the ECU flash (T5 and T7), show live data and listen to the CAN bus. The display shows a PC MODE screen with the gauge sensors, the operation and its progress; it is refused with the engine running, the SSR outputs are switched off, and the gauge restarts when the program disconnects or goes silent for 5 s (never during an operation).
+  - CAN board FreeRTOS tick raised to 1000 Hz for the PC mode transfers.
+  - Display: LVGL in direct mode (33 FPS, ~30% CPU when idle) and with malloc (it could freeze out of memory with the new screens); fixed stripes next to the arcs and the off-centre LOCK ring; KNOCK in the quick panel saves the gauge knock map with Trionic 7.
+  - Diagnostic traces behind DIAG_VERBOSE and framebuffer dump behind SCV_FB_DUMP, both off by default.
+  - SWAP-CAN Flasher 1.3 (tools/swapcan_flasher): one PC program that replaces the Voodoo Updater, with the gauge update in the new Update gauge tab plus the PC mode tabs (Flasher, Live data, CAN monitor), in English and Spanish.
+  - Leaderboard website swap-lb 1.6.0 (web/leaderboard): every time shows whether it was set with T5 or T7, and one account can have several cars.
   
 - V0.9.3
   - New interface made with EEZ Studio (LVGL 8.4), with a minimalist redesign of all the screens. The old limit on screens and widgets is gone.
