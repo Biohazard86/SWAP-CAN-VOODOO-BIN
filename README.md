@@ -35,8 +35,7 @@ The system runs on two boards, each with its own firmware:
   - Trionic 5 start-up fixes: only text frames are acknowledged (the T5 could get stuck in an FF 04 loop), time-limited version loops, read_apc_status() fixed and APC/Diag loops bounded.
   - PC mode: with the gauge connected to a computer through the CAN board USB-C, SWAP-CAN Flasher can read, back up, flash and verify the ECU flash (T5 and T7), show live data and listen to the CAN bus. The display shows a PC MODE screen with the gauge sensors, the operation and its progress; it is refused with the engine running, the SSR outputs are switched off, and the gauge restarts when the program disconnects or goes silent for 5 s (never during an operation).
   - CAN board FreeRTOS tick raised to 1000 Hz for the PC mode transfers.
-  - Display: LVGL in direct mode (33 FPS, ~30% CPU when idle) and with malloc (it could freeze out of memory with the new screens); fixed stripes next to the arcs and the off-centre LOCK ring; KNOCK in the quick panel saves the gauge knock map with Trionic 7.
-  - Diagnostic traces behind DIAG_VERBOSE and framebuffer dump behind SCV_FB_DUMP, both off by default.
+  - Display: LVGL in direct mode (33 FPS, ~30% CPU when idle) 
   - SWAP-CAN Flasher 1.3 (tools/swapcan_flasher): one PC program that replaces the Voodoo Updater, with the gauge update in the new Update gauge tab plus the PC mode tabs (Flasher, Live data, CAN monitor), in English and Spanish.
   - Leaderboard website swap-lb 1.6.0 (web/leaderboard): every time shows whether it was set with T5 or T7, and one account can have several cars.
   
