@@ -146,7 +146,7 @@ Use the **Voodoo Updater** (Windows 11). It finds the board, downloads the lates
 3. Connect one board to the computer with a USB **data** cable:
    - **Screen:** left USB-C of the display unit.
    - **Back PCB (white):** its USB-C. If it isn't detected, hold the **BOOT** button while you plug the cable in.
-4. Run the updater, let it detect the board and start the update. Wait until it says it has finished (the screen takes longer than the back PCB).
+4. Run the flasher, go to the update gauge tab, let it detect the board and start the update. Wait until it says it has finished (the screen takes longer than the back PCB).
 5. Unplug the board and repeat with the other one.
 
 Your settings (alarm thresholds, brightness, SSR conditions), the acceleration Best times, the G-meter calibration and the leaderboard registration are **kept**: the updater doesn't erase the memory of the boards.
